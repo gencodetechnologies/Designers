@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Poppins', 'Jost', 'Hind Madurai', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Poppins', 'Cormorant Garamond', 'Noto Serif Tamil', Georgia, serif;
+  --font-mono: 'Poppins', 'Jost', 'Hind Madurai', system-ui, sans-serif;
+}
+
+:root {
+  --background: #faf7f2;
+  --surface-card: #f4ede3;
+  --surface-atelier: #0f3d36;
+  --surface-atelier-deep: #082420;
+  --foreground: #221519;
+  --muted-foreground: #6b575d;
+  --border-hairline: #e4d7c5;
+  --primary: #b88a2e;
+  --primary-bright: #d4af5a;
+  --zari-btn: #8a6216;
+  --zari-btn-hover: #735010;
+}
+
+html,
+body {
+  scroll-behavior: smooth;
+  font-family: 'Poppins', 'Jost', 'Hind Madurai', system-ui, -apple-system, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  background-color: var(--background);
+  color: var(--foreground);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+input,
+textarea,
+select,
+button,
+pre,
+code,
+::placeholder {
+  font-family: inherit;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+input[type='date'],
+input[type='date']::-webkit-datetime-edit,
+input[type='date']::-webkit-datetime-edit-fields-wrapper,
+input[type='date']::-webkit-datetime-edit-text,
+input[type='date']::-webkit-datetime-edit-day-field,
+input[type='date']::-webkit-datetime-edit-month-field,
+input[type='date']::-webkit-datetime-edit-year-field {
+  font-family: 'Poppins', 'Jost', 'Hind Madurai', system-ui, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Override Google Maps runtime Roboto font inside studio InfoWindow so numbers stay Poppins */
+.gm-style .studio-map-infowindow,
+.gm-style .studio-map-infowindow * {
+  font-family: 'Poppins', 'Jost', 'Hind Madurai', system-ui, sans-serif !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+
+/* Primary Couture Display: Cormorant Garamond (EN) + Kavivanar (TA) with unified Poppins digits */
+.font-display {
+  font-family: 'Poppins', 'Cormorant Garamond', 'Kavivanar', Georgia, serif;
+  font-feature-settings: 'liga' 1, 'dlig' 1, 'kern' 1, 'lnum' 1, 'tnum' 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Editorial Heritage Serif: Cormorant Garamond (EN) + Noto Serif Tamil (TA) with unified Poppins digits */
+.font-editorial {
+  font-family: 'Poppins', 'Cormorant Garamond', 'Noto Serif Tamil', Georgia, serif;
+  font-feature-settings: 'liga' 1, 'dlig' 1, 'kern' 1, 'lnum' 1, 'tnum' 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Dedicated Tamil Calligraphy (prevents browser faux-bold smearing on Kavivanar) with unified Poppins digits */
+.font-calligraphy {
+  font-family: 'Poppins', 'Kavivanar', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  font-synthesis-weight: none;
+  font-synthesis-style: none;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Unified Site-Wide Upright Numerals (Poppins 0-9 + Jost/Hind Madurai labels) */
+.font-numeral {
+  font-family: 'Poppins', 'Jost', 'Hind Madurai', system-ui, sans-serif !important;
+  font-style: normal !important;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+}
+
+/* Refined Haute-Couture UI & Body: Jost (EN) + Hind Madurai (TA) with unified Poppins digits */
+.font-body {
+  font-family: 'Poppins', 'Jost', 'Hind Madurai', system-ui, -apple-system, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Clean zero-repaint ivory canvas for smooth scrolling */
+.silk-canvas-bg {
+  background-color: var(--background);
+}
+
+/* True RGBA transparent PNG editorial studio overlays (zero background boxes) */
+.png-overlay {
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 12px 22px rgba(15, 61, 54, 0.14));
+}
+
+.png-overlay-dark {
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.38));
+}
+
+.section-optimize {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
