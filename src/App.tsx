@@ -133,31 +133,31 @@ export default function App() {
           >
             <a
               href="/"
-              className="hover:text-[#0F3D36] hover:underline underline-offset-4 decoration-[#B88A2E] transition-colors whitespace-nowrap shrink-0"
+              className="whitespace-nowrap shrink-0"
             >
               {copy.nav.studio}
             </a>
             <a
               href="#collections"
-              className="hover:text-[#0F3D36] hover:underline underline-offset-4 decoration-[#B88A2E] transition-colors whitespace-nowrap shrink-0"
+              className="whitespace-nowrap shrink-0"
             >
               {copy.nav.collections}
             </a>
             <a
               href="#heritage"
-              className="hover:text-[#0F3D36] hover:underline underline-offset-4 decoration-[#B88A2E] transition-colors whitespace-nowrap shrink-0"
+              className="whitespace-nowrap shrink-0"
             >
               {lang === 'ta' ? 'பாரம்பரியம்' : 'Heritage'}
             </a>
             <a
               href="#custom-order"
-              className="hover:text-[#0F3D36] hover:underline underline-offset-4 decoration-[#B88A2E] transition-colors whitespace-nowrap shrink-0"
+              className="whitespace-nowrap shrink-0"
             >
               {copy.nav.order}
             </a>
             <a
               href="#visit-us"
-              className="hover:text-[#0F3D36] hover:underline underline-offset-4 decoration-[#B88A2E] transition-colors whitespace-nowrap shrink-0"
+              className="whitespace-nowrap shrink-0"
             >
               {copy.nav.visit}
             </a>
