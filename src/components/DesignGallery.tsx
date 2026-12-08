@@ -79,7 +79,7 @@ export default function DesignGallery({ lang }: DesignGalleryProps) {
     >
       {/* Unique Collections PNG Overlay: Handcrafted Emerald & Gold Zardosi Peacock Brooch */}
       <img
-        src="/src/assets/overlays/peacock_zardosi_motif.png"
+        src="/src/assets/overlays/peacock_zardosi_motif.webp"
         alt=""
         aria-hidden="true"
         loading="lazy"

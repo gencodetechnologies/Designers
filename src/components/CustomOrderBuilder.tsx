@@ -209,7 +209,7 @@ export default function CustomOrderBuilder({ lang }: CustomOrderBuilderProps) {
           {/* Right: Live Custom WhatsApp Preview & Direct Launch */}
           <div className="relative overflow-hidden lg:col-span-5 bg-[#0F3D36] text-[#FAF7F2] rounded-2xl border border-[#D4AF5A]/35 p-6 sm:p-8 lg:sticky lg:top-24">
             <img
-              src="/src/assets/overlays/footer_zari_filigree.png"
+              src="/src/assets/overlays/footer_zari_filigree.webp"
               alt=""
               aria-hidden="true"
               loading="lazy"

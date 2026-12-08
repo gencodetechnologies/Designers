@@ -142,7 +142,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'royal-lotus-bridal',
     category: 'bridal',
-    image: '/src/assets/images/bridal_crimson_aari_1796145589693.jpg',
+    image: '/src/assets/images/bridal_crimson_aari_1796145589693.webp',
     titleEn: 'Royal Blue Floral Zari Aari Blouse',
     titleTa: 'அரச நீல மலர் சரிகை ஆரி பிளவுஸ்',
     subtitleEn: 'Bridal Aari · Floral Zari Work',
@@ -161,7 +161,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'temple-peacock-sleeve',
     category: 'bridal',
-    image: '/src/assets/images/peacock_emerald_aari_1796145589403.jpg',
+    image: '/src/assets/images/peacock_emerald_aari_1796145589403.webp',
     titleEn: 'Mayil Emerald Elbow Sleeve Aari',
     titleTa: 'மரகதப் பச்சை மயில் ஆரி கை வேலைப்பாடு',
     subtitleEn: 'Bridal Aari · Peacock Motif',
@@ -180,7 +180,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'ivory-kasu-kundan',
     category: 'festive',
-    image: '/src/assets/images/ivory_kundan_bridal_1796145587925.jpeg',
+    image: '/src/assets/images/ivory_kundan_bridal_1796145587925.webp',
     titleEn: 'Rani Pink Kundan Bridal Blouse',
     titleTa: 'ராணி பிங்க் குந்தன் மணமகள் பிளவுஸ்',
     subtitleEn: 'Festive & Reception · Kundan Work',
@@ -199,7 +199,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'maroon-salwar-brooch',
     category: 'detailing',
-    image: '/src/assets/images/designer_salwar_patchwork_1796145588896.png',
+    image: '/src/assets/images/designer_salwar_patchwork_1796145588896.webp',
     titleEn: 'Peach Gold Kundan Bridal Blouse',
     titleTa: 'பீச் தங்க குந்தன் மணமகள் பிளவுஸ்',
     subtitleEn: 'Bridal Aari · Pearl & Zari Work',
@@ -218,7 +218,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'kanchipuram-prepleating',
     category: 'tailoring',
-    image: '/src/assets/images/saree_prepleating_drape_1796145589398.jpg',
+    image: '/src/assets/images/saree_prepleating_drape_1796145589398.webp',
     titleEn: 'Blue Pearl Lattice Aari Blouse',
     titleTa: 'நீல முத்து வலைப்பின்னல் ஆரி பிளவுஸ்',
     subtitleEn: 'Bridal Aari · Pearl Grid Work',
@@ -237,7 +237,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'atelier-hoop-craft',
     category: 'detailing',
-    image: '/src/assets/images/atelier_aari_craftsmanship_1796145590102.jpg',
+    image: '/src/assets/images/atelier_aari_craftsmanship_1796145590102.webp',
     titleEn: 'Bespoke Net-Work, Painting & Hand Aari',
     titleTa: 'நெட்-ஒர்க், ஃபேப்ரிக் பெயிண்டிங் & கைவினை ஆரி',
     subtitleEn: 'Atelier Craft · Custom Patterns',

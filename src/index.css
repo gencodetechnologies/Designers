@@ -23,6 +23,7 @@
 html,
 body {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
   font-family: 'Poppins', 'Jost', 'Hind Madurai', system-ui, -apple-system, sans-serif;
   font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: 'lnum' 1, 'tnum' 1;

@@ -2,6 +2,12 @@
 
 > Women-owned bridal Aari embroidery and custom tailoring atelier in Urapakkam, Chennai, Tamil Nadu, India.
 
+## Official website
+
+- Website: https://aari-work-designers.vercel.app/
+- Canonical URL: https://aari-work-designers.vercel.app/
+- Sitemap: https://aari-work-designers.vercel.app/sitemap.xml
+
 ## About
 
 இழை Designers creates custom bridal Aari embroidery and blouse designs, with fittings and tailoring services from its Urapakkam atelier.
@@ -22,10 +28,10 @@
 
 ## Website sections
 
-- [Home](/#home)
-- [Collections](/#collections)
-- [Heritage](/#heritage)
-- [Tailoring craft](/#tailoring-craft)
-- [Custom message](/#custom-order)
-- [Frequently asked questions](/#aari-faq)
-- [Visit the atelier](/#visit-us)
+- [Home](https://aari-work-designers.vercel.app/)
+- [Collections](https://aari-work-designers.vercel.app/#collections)
+- [Heritage](https://aari-work-designers.vercel.app/#heritage)
+- [Tailoring craft](https://aari-work-designers.vercel.app/#tailoring-craft)
+- [Custom message](https://aari-work-designers.vercel.app/#custom-order)
+- [Frequently asked questions](https://aari-work-designers.vercel.app/#aari-faq)
+- [Visit the atelier](https://aari-work-designers.vercel.app/#visit-us)

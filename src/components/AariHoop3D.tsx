@@ -446,7 +446,9 @@ export default function AariHoop3D({
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [atelierMode, setAtelierMode] = useState<AtelierModeId>('hoop');
   const [cameraPreset, setCameraPreset] = useState<CameraPresetId>('hero');
-  const [dockCollapsed, setDockCollapsed] = useState(false);
+  const [dockCollapsed, setDockCollapsed] = useState(() =>
+    window.matchMedia('(max-width: 639px)').matches
+  );
   const [webglFailed, setWebglFailed] = useState(false);
 
   const atelierModeRef = useRef<AtelierModeId>(atelierMode);
@@ -1191,14 +1193,14 @@ export default function AariHoop3D({
   }, []);
 
   return (
-    <div className="relative w-full h-[460px] sm:h-[520px] lg:h-[580px] rounded-2xl overflow-hidden bg-[#0A2924] border border-[#D4AF5A]/25 select-none">
+    <div className="relative w-full h-[360px] sm:h-[440px] md:h-[500px] lg:h-[580px] rounded-2xl overflow-hidden bg-[#0A2924] border border-[#D4AF5A]/25 select-none">
       {/* Isolated WebGL Canvas Container */}
       {!webglFailed ? (
         <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
       ) : (
         <div className="relative w-full h-full">
           <img
-            src="/src/assets/images/atelier_aari_craftsmanship_1796145590102.jpg"
+            src="/src/assets/images/atelier_aari_craftsmanship_1796145590102.webp"
             alt="இழை Designers hand-crafted Aari embroidery hoop in rosewood and silk"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"
@@ -1208,29 +1210,32 @@ export default function AariHoop3D({
       )}
 
       {/* Subtle Top Instruction Line + Non-Hijacking Zoom & Reset Controls */}
-      <div className="pointer-events-none absolute top-4 left-5 right-5 flex items-center justify-between gap-4 z-10">
+      <div className="pointer-events-none absolute top-3 sm:top-4 left-3 sm:left-5 right-3 sm:right-5 flex items-center justify-between gap-2 sm:gap-4 z-10">
         <p
           className={
             lang === 'en'
-              ? 'font-display italic text-[15px] tracking-wide text-[#F3E5C8]/90'
+              ? 'font-display italic text-xs sm:text-[15px] tracking-wide text-[#F3E5C8]/90'
               : 'text-xs font-medium text-[#F3E5C8]/90'
           }
         >
-          {copy.hero.dragHint.split(/(\d+)/).map((part, idx) =>
-            /^\d+$/.test(part) ? (
-              <span key={idx} className="font-numeral not-italic text-[13px] font-medium">
-                {part}
-              </span>
-            ) : (
-              part
-            )
-          )}
+          <span className="sm:hidden">{lang === 'ta' ? 'தொட்டு ஆராயுங்கள்' : 'Drag to explore'}</span>
+          <span className="hidden sm:inline">
+            {copy.hero.dragHint.split(/(\d+)/).map((part, idx) =>
+              /^\d+$/.test(part) ? (
+                <span key={idx} className="font-numeral not-italic text-[13px] font-medium">
+                  {part}
+                </span>
+              ) : (
+                part
+              )
+            )}
+          </span>
         </p>
-        <div className="pointer-events-auto flex items-center gap-1.5 shrink-0">
+        <div className="pointer-events-auto flex items-center gap-1 sm:gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => zoomCameraRef.current?.(0.8)}
-            className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#082420]/90 hover:bg-[#13423B] text-sm font-medium text-[#D4AF5A] border border-[#D4AF5A]/30 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#082420]/90 hover:bg-[#13423B] text-sm font-medium text-[#D4AF5A] border border-[#D4AF5A]/30 transition-colors cursor-pointer"
             aria-label="Zoom in 3D hoop"
             title="Zoom in"
           >
@@ -1239,7 +1244,7 @@ export default function AariHoop3D({
           <button
             type="button"
             onClick={() => zoomCameraRef.current?.(1.25)}
-            className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#082420]/90 hover:bg-[#13423B] text-sm font-medium text-[#D4AF5A] border border-[#D4AF5A]/30 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#082420]/90 hover:bg-[#13423B] text-sm font-medium text-[#D4AF5A] border border-[#D4AF5A]/30 transition-colors cursor-pointer"
             aria-label="Zoom out 3D hoop"
             title="Zoom out"
           >
@@ -1248,7 +1253,7 @@ export default function AariHoop3D({
           <button
             type="button"
             onClick={() => handleCameraPreset('hero')}
-            className="inline-flex items-center justify-center px-3 h-8 rounded-lg bg-[#082420]/90 hover:bg-[#13423B] text-xs font-medium text-[#F5E6C8] border border-[#D4AF5A]/30 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center px-2.5 sm:px-3 h-8 sm:h-9 rounded-lg bg-[#082420]/90 hover:bg-[#13423B] text-xs font-medium text-[#F5E6C8] border border-[#D4AF5A]/30 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             aria-label="Reset 3D camera"
           >
             <span>{copy.dock.heroView}</span>
@@ -1257,7 +1262,7 @@ export default function AariHoop3D({
       </div>
 
       {/* Unified Collapsible Bottom Control Dock (Solid/Translucent — NO backdrop-filter over WebGL) */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[min(95%,900px)] z-20 flex flex-col items-center">
+      <div className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 w-[min(96%,1120px)] z-20 flex flex-col items-center">
         <div className="mb-1.5 flex items-center justify-center gap-2">
           <button
             type="button"
@@ -1269,14 +1274,14 @@ export default function AariHoop3D({
         </div>
 
         {!dockCollapsed && (
-          <div className="w-full rounded-xl bg-[#082420]/95 border border-[#D4AF5A]/30 px-4 sm:px-5 py-3 shadow-xl">
-            <div className="flex flex-wrap items-center justify-center lg:justify-between gap-x-4 gap-y-2.5">
+          <div className="max-h-[45%] w-full overflow-y-auto rounded-2xl bg-[#082420]/95 border border-[#D4AF5A]/40 px-4 sm:px-6 lg:px-7 py-3.5 shadow-xl">
+            <div className="flex flex-wrap items-center justify-center lg:justify-between gap-x-5 gap-y-3">
               {/* Silk Shade Swatches */}
-              <div className="flex items-center gap-2.5 shrink-0">
-                <span className="text-xs font-medium text-[#E8D7B8]/80 whitespace-nowrap shrink-0">
+              <div className="flex items-center gap-3 shrink-0">
+                <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E8D7B8]/65 whitespace-nowrap shrink-0">
                   {copy.dock.silk}
                 </span>
-                <div className="flex items-center gap-2" role="radiogroup" aria-label={copy.dock.silk}>
+                <div className="flex items-center gap-2.5" role="radiogroup" aria-label={copy.dock.silk}>
                   {SILK_SHADES.map((shade) => {
                     const active = silkShade === shade.id;
                     return (
@@ -1288,7 +1293,7 @@ export default function AariHoop3D({
                         aria-label={lang === 'ta' ? shade.nameTa : shade.nameEn}
                         aria-checked={active}
                         role="radio"
-                        className={`w-6 h-6 rounded-full border-2 transition-transform cursor-pointer ${
+                        className={`w-7 h-7 rounded-full border-2 transition-transform cursor-pointer ${
                           active
                             ? 'border-[#D17A5F] scale-110 ring-2 ring-[#AD6E57]/45'
                             : 'border-[#AD6E57] hover:border-[#D17A5F] hover:scale-105'
@@ -1300,14 +1305,14 @@ export default function AariHoop3D({
                 </div>
               </div>
 
-              <span className="hidden lg:block h-5 w-px bg-[#D4AF5A]/20 shrink-0" aria-hidden="true" />
+              <span className="hidden lg:block h-7 w-px bg-[#D4AF5A]/30 shrink-0" aria-hidden="true" />
 
               {/* Zari Motif Selector */}
-              <div className="flex items-center gap-2 shrink-0">
-                <span className="text-xs font-medium text-[#E8D7B8]/80 whitespace-nowrap shrink-0">
+              <div className="flex items-center gap-3 shrink-0">
+                <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E8D7B8]/65 whitespace-nowrap shrink-0">
                   {copy.dock.motif}
                 </span>
-                <div className="flex flex-wrap items-center justify-center gap-1 p-0.5 rounded-lg bg-[#051614] border border-[#D4AF5A]/20">
+                <div className="flex flex-wrap items-center justify-center gap-1 p-1 rounded-xl bg-[#051614] border border-[#D4AF5A]/25">
                   {MOTIF_PATTERNS.map((item) => {
                     const active = motif === item.id;
                     return (
@@ -1315,7 +1320,7 @@ export default function AariHoop3D({
                         key={item.id}
                         type="button"
                         onClick={() => onMotifChange(item.id)}
-                        className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           active
                             ? 'bg-[#D4AF5A] text-[#061A17]'
                             : 'text-[#E8D7B8]/85 hover:text-white'
@@ -1328,10 +1333,10 @@ export default function AariHoop3D({
                 </div>
               </div>
 
-              <span className="hidden lg:block h-5 w-px bg-[#D4AF5A]/20 shrink-0" aria-hidden="true" />
+              <span className="hidden lg:block h-7 w-px bg-[#D4AF5A]/30 shrink-0" aria-hidden="true" />
 
               {/* Camera Angle Presets */}
-              <div className="flex items-center gap-1.5 shrink-0">
+              <div className="flex items-center gap-1 rounded-xl bg-[#051614] p-1 border border-[#D4AF5A]/25 shrink-0">
                 {(['hero', 'macro', 'top'] as CameraPresetId[]).map((preset) => {
                   const active = cameraPreset === preset;
                   const label =
@@ -1345,10 +1350,10 @@ export default function AariHoop3D({
                       key={preset}
                       type="button"
                       onClick={() => handleCameraPreset(preset)}
-                      className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         active
                           ? 'bg-[#F4EDE3] text-[#082420] border-[#F4EDE3]'
-                          : 'bg-transparent text-[#E8D7B8]/85 border-[#D4AF5A]/25 hover:border-[#D4AF5A]/60'
+                          : 'bg-transparent text-[#E8D7B8]/85 border-transparent hover:bg-[#D4AF5A]/10'
                       }`}
                     >
                       {label}

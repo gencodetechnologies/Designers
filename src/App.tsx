@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { MessageCircle, Phone, X } from 'lucide-react';
-import AariHoop3D from './components/AariHoop3D';
+import { Menu, MessageCircle, Phone, X } from 'lucide-react';
 import CustomOrderBuilder from './components/CustomOrderBuilder';
 import DesignGallery from './components/DesignGallery';
 import LoomHeritageSection from './components/LoomHeritageSection';
@@ -16,10 +15,13 @@ import {
   UI_COPY,
 } from './data/studioData';
 
+const AariHoop3D = React.lazy(() => import('./components/AariHoop3D'));
+
 export default function App() {
   const [lang] = useState<Language>('en');
   const [silkShade, setSilkShade] = useState<SilkShadeId>('burgundy');
   const [motif, setMotif] = useState<MotifPatternId>('lotus');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [policyModalOpen, setPolicyModalOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
@@ -27,6 +29,24 @@ export default function App() {
   const quickConnectRef = useRef<HTMLDivElement | null>(null);
 
   const copy = UI_COPY[lang];
+
+  useEffect(() => {
+    if (window.location.hash !== '#home') return;
+    window.history.replaceState(
+      window.history.state,
+      '',
+      `${window.location.pathname}${window.location.search}`
+    );
+  }, []);
+
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileNavOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [mobileNavOpen]);
 
   // Top-level Google Maps Platform quota listener (Case A — Demo Key defense)
   useEffect(() => {
@@ -54,58 +74,6 @@ export default function App() {
       document.removeEventListener('pointerdown', closeOnOutsideClick);
     };
   }, [quickConnectOpen]);
-
-  useEffect(() => {
-    const sectionIds = [
-      'home',
-      'collections',
-      'heritage',
-      'tailoring-craft',
-      'custom-order',
-      'aari-faq',
-      'visit-us',
-    ];
-
-    const updateSectionHash = () => {
-      const header = document.querySelector('header');
-      const activationLine = (header?.getBoundingClientRect().bottom ?? 0) + 24;
-      let activeSection = document.getElementById(sectionIds[0]);
-
-      for (const id of sectionIds) {
-        const section = document.getElementById(id);
-        if (section && section.getBoundingClientRect().top <= activationLine) {
-          activeSection = section;
-        }
-      }
-
-      if (!activeSection) return;
-
-      const nextHash = `#${activeSection.id}`;
-      if (window.location.hash !== nextHash) {
-        window.history.replaceState(
-          window.history.state,
-          '',
-          `${window.location.pathname}${window.location.search}${nextHash}`
-        );
-      }
-    };
-
-    let frame = 0;
-    const scheduleHashUpdate = () => {
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(updateSectionHash);
-    };
-
-    window.addEventListener('scroll', scheduleHashUpdate, { passive: true });
-    window.addEventListener('resize', scheduleHashUpdate);
-    scheduleHashUpdate();
-
-    return () => {
-      window.removeEventListener('scroll', scheduleHashUpdate);
-      window.removeEventListener('resize', scheduleHashUpdate);
-      window.cancelAnimationFrame(frame);
-    };
-  }, []);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -142,10 +110,10 @@ export default function App() {
 
       {/* Strict 3-Zone Top Navigation Bar */}
       <header className="sticky top-0 z-40 bg-[#FAF7F2]/95 border-b border-[#E4D7C5]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 md:gap-8">
           {/* Zone 1: Single-element Brand Wordmark */}
           <a
-            href="#home"
+            href="/"
             className="inline-flex items-baseline gap-1.5 whitespace-nowrap shrink-0 group"
           >
             <span className="font-calligraphy text-[1.8rem] sm:text-[2rem] leading-none text-[#8A6216] group-hover:text-[#15574C] transition-colors">
@@ -158,13 +126,13 @@ export default function App() {
 
           {/* Clean Single-Line Nav Links */}
           <nav
-            className={`flex items-center gap-5 sm:gap-7 text-xs sm:text-sm font-medium text-[#5A464C] overflow-x-auto ${
+            className={`hidden lg:flex items-center gap-5 xl:gap-7 text-xs sm:text-sm font-medium text-[#5A464C] ${
               lang === 'en' ? 'tracking-[0.03em]' : 'tracking-normal'
             }`}
             aria-label="Primary navigation"
           >
             <a
-              href="#home"
+              href="/"
               className="hover:text-[#0F3D36] hover:underline underline-offset-4 decoration-[#B88A2E] transition-colors whitespace-nowrap shrink-0"
             >
               {copy.nav.studio}
@@ -194,19 +162,51 @@ export default function App() {
               {copy.nav.visit}
             </a>
           </nav>
+
+          <button
+            type="button"
+            className="lg:hidden inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E4D7C5] text-[#0F3D36] transition-colors hover:bg-[#F4EDE3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A6216]"
+            aria-label={mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileNavOpen}
+            aria-controls="mobile-primary-navigation"
+            onClick={() => setMobileNavOpen((open) => !open)}
+          >
+            {mobileNavOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
+        <nav
+          id="mobile-primary-navigation"
+          className={`${mobileNavOpen ? 'grid' : 'hidden'} lg:hidden grid-cols-2 gap-2 border-t border-[#E4D7C5] bg-[#FAF7F2] px-4 py-3`}
+          aria-label="Mobile navigation"
+        >
+          {[
+            [copy.nav.studio, '/'],
+            [copy.nav.collections, '#collections'],
+            [lang === 'ta' ? 'பாரம்பரியம்' : 'Heritage', '#heritage'],
+            [copy.nav.order, '#custom-order'],
+            [copy.nav.visit, '#visit-us'],
+          ].map(([label, href]) => (
+            <a
+              key={href}
+              href={href}
+              onClick={() => setMobileNavOpen(false)}
+              className="flex min-h-11 items-center rounded-xl border border-[#E4D7C5] bg-white/70 px-3 text-sm font-medium text-[#3D3034] transition-colors hover:border-[#B88A2E]/60 hover:bg-[#F4EDE3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A6216]"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
       </header>
 
       <main>
         {/* HERO & INTERACTIVE 3D AARI ATELIER */}
         <section
-          id="home"
           aria-labelledby="home-heading"
           className="relative overflow-hidden silk-canvas-bg pt-10 pb-16 lg:pt-14 lg:pb-24"
         >
           {/* Unique Hero PNG Overlay: Rosewood Aari Hook Needle & 24k Gold Zari Spool */}
           <img
-            src="/src/assets/overlays/aari_needle_spool.png"
+            src="/src/assets/overlays/aari_needle_spool.webp"
             alt=""
             aria-hidden="true"
             decoding="async"
@@ -251,13 +251,23 @@ export default function App() {
             </div>
 
             {/* Full-Width Interactive 3D Aari Embroidery Hoop Stage */}
-            <AariHoop3D
-              lang={lang}
-              silkShade={silkShade}
-              onSilkShadeChange={setSilkShade}
-              motif={motif}
-              onMotifChange={setMotif}
-            />
+            <React.Suspense
+              fallback={
+                <div
+                  className="h-[360px] w-full rounded-2xl border border-[#D4AF5A]/25 bg-[#0A2924] sm:h-[440px] md:h-[500px] lg:h-[580px]"
+                  role="status"
+                  aria-label="Loading the interactive Aari atelier"
+                />
+              }
+            >
+              <AariHoop3D
+                lang={lang}
+                silkShade={silkShade}
+                onSilkShadeChange={setSilkShade}
+                motif={motif}
+                onMotifChange={setMotif}
+              />
+            </React.Suspense>
 
             {/* Full-Width 3-Column Atelier Highlights Strip Below Hero */}
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-[#E4D7C5]">
@@ -420,7 +430,7 @@ export default function App() {
       <footer className="relative overflow-hidden bg-[#082420] text-[#E8D7B8] border-t border-[#D4AF5A]/25 pb-20 sm:pb-12 pt-14">
         {/* Unique Footer PNG Overlay: 24k Gold Zari Corner Filigree */}
         <img
-          src="/src/assets/overlays/footer_zari_filigree.png"
+          src="/src/assets/overlays/footer_zari_filigree.webp"
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -452,7 +462,7 @@ export default function App() {
               <p className="text-xs font-semibold text-[#D4AF5A] mb-3">
                 {lang === 'ta' ? 'விரைவு இணைப்புகள்' : 'Explore'}
               </p>
-              <a href="#home" className="block hover:text-white transition-colors">
+              <a href="/" className="block hover:text-white transition-colors">
                 {copy.nav.studio}
               </a>
               <a href="#collections" className="block hover:text-white transition-colors">

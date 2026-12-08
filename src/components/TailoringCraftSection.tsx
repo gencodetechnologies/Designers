@@ -17,7 +17,7 @@ export default function TailoringCraftSection({ lang }: TailoringCraftSectionPro
           <div className="lg:col-span-7 flex flex-col items-center">
             <div className="relative w-full max-w-[540px] flex items-center justify-center py-2">
               <img
-                src="/src/assets/overlays/classic_indian_scissors_open.png"
+                src="/src/assets/overlays/classic_indian_scissors_open.webp"
                 alt="Single opened pair of classic Indian forged steel tailor shears with polished brass pivot screw"
                 loading="lazy"
                 decoding="async"

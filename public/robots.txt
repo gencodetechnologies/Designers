@@ -33,3 +33,5 @@ Allow: /
 
 User-agent: Perplexity-User
 Allow: /
+
+Sitemap: https://aari-work-designers.vercel.app/sitemap.xml

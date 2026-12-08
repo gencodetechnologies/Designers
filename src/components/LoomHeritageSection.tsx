@@ -62,7 +62,7 @@ export default function LoomHeritageSection({ lang }: LoomHeritageSectionProps) 
           <div className="lg:col-span-7 order-1 lg:order-2 flex flex-col items-center">
             <div className="relative w-full max-w-[540px] flex items-center justify-center py-2">
               <img
-                src="/src/assets/overlays/classic_weaving_machine.png"
+                src="/src/assets/overlays/classic_weaving_machine.webp"
                 alt="Classic South Indian wooden Kanchipuram silk weaving handloom with peacock emerald silk and antique gold zari shuttles"
                 loading="lazy"
                 decoding="async"
